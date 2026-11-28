@@ -43,7 +43,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{padding:0 var(--pad);max-width:1180px;margin:0 auto}
 .h2{font-family:var(--wide);font-weight:700;font-size:clamp(26px,7.2vw,46px);line-height:1.08;letter-spacing:-.01em}
 .lead{color:var(--steel);font-size:17px;max-width:36em}
-.sec{padding:72px 0 0}
+.sec{padding:64px 0 0}
 .sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
 
 .btn{
@@ -118,14 +118,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .note{font-size:12px;color:var(--steel);margin-top:10px}
 
 /* ───────── КОНФИГУРАТОР ───────── */
-.cfg{padding-top:84px}
+.cfg{padding-top:64px}
 .cfg-grid{display:grid;gap:28px}
 .cfg-grid>*,.kids>*,.cert>*,.route>*{min-width:0}
-.preview{position:sticky;top:0;z-index:3;align-self:start;margin:0 calc(var(--pad) * -1);aspect-ratio:16/10;overflow:hidden;background:#cfd3d6;box-shadow:0 12px 24px -18px rgba(28,32,36,.5)}
+.preview{position:relative;align-self:start;margin:0;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#cfd3d6}
 .preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s ease,transform 1.2s cubic-bezier(.2,.7,.1,1)}
 .preview img.on{opacity:1;transform:none}
 .preview figcaption{
-  position:absolute;left:var(--pad);bottom:16px;z-index:2;color:#fff;font-size:13px;
+  position:absolute;left:14px;bottom:14px;z-index:2;color:#fff;font-size:13px;
   padding:7px 12px;border-radius:999px;background:rgba(28,32,36,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
 }
 .step{border-top:1px solid var(--line);padding-top:20px}
@@ -168,7 +168,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ───────── МАСТЕРА ───────── */
 .team{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:0 var(--pad) 8px}
 .team::-webkit-scrollbar{display:none}
-.m{flex:0 0 78%;max-width:340px;scroll-snap-align:start;background:var(--white)}
+.m{flex:0 0 78%;max-width:340px;scroll-snap-align:start;background:var(--white);border-radius:22px;overflow:hidden}
 .m .ph{aspect-ratio:4/5;overflow:hidden;background:var(--silver)}
 .m img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .8s}
 .m:hover img{filter:grayscale(0);transform:scale(1.02)}
@@ -184,11 +184,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .m.small h3{font-size:18px}
 
 /* ───────── САЛОН ───────── */
-.salon{padding-top:84px}
-.reel{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.salon{padding-top:64px}
+.reel{display:flex;gap:8px;padding:0 var(--pad);scroll-padding:0 var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .reel::-webkit-scrollbar{display:none}
-.reel figure{flex:0 0 86%;scroll-snap-align:center;position:relative;aspect-ratio:3/4;overflow:hidden;background:#222}
-.reel figure.wide{flex-basis:100%;aspect-ratio:4/3.6}
+.reel figure{border-radius:20px;flex:0 0 86%;scroll-snap-align:center;position:relative;aspect-ratio:3/4;overflow:hidden;background:#222}
+.reel figure.wide{flex-basis:92%;aspect-ratio:4/3.6}
 .reel img{width:100%;height:100%;object-fit:cover}
 .reel figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px var(--pad) 20px;color:#fff;background:linear-gradient(transparent,rgba(18,20,23,.82))}
 .reel figcaption b{display:block;font-family:var(--wide);font-weight:600;font-size:20px;line-height:1.15}
@@ -211,7 +211,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ───────── ДЕТИ ───────── */
 .kids{display:grid;gap:22px}
-.kids .ph{aspect-ratio:4/4.4;overflow:hidden;margin:0 calc(var(--pad) * -1)}
+.kids .ph{aspect-ratio:4/4.4;overflow:hidden;border-radius:22px}
 .kids .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .price-rows{list-style:none;margin-top:4px}
 .price-rows li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -230,7 +230,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bars li i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--v);background:var(--graphite)}
 .quotes{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:0 var(--pad) 6px}
 .quotes::-webkit-scrollbar{display:none}
-.q{flex:0 0 84%;max-width:380px;scroll-snap-align:start;background:var(--white);padding:24px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.q{flex:0 0 84%;max-width:380px;scroll-snap-align:start;background:var(--white);border-radius:22px;padding:24px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
 .q blockquote{font-size:18px;line-height:1.45}
 .q cite{font-style:normal;font-size:13px;color:var(--steel)}
 .q cite b{color:var(--graphite);font-weight:600;font-size:14px;display:block}
@@ -243,7 +243,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .deal b small{font-size:13px;font-weight:500;display:block;margin-top:6px;letter-spacing:0;font-family:var(--text);color:var(--steel)}
 .deal h3{font-size:17px;font-weight:600;margin-bottom:3px}
 .deal p{font-size:14.5px;color:var(--steel);line-height:1.4}
-.deal.main{background:var(--graphite);color:var(--white);padding:24px 20px;border:0;margin-bottom:6px}
+.deal.main{background:var(--graphite);color:var(--white);padding:24px 20px;border:0;margin-bottom:6px;border-radius:22px}
 .deal.main p,.deal.main b small{color:#AEB5BC}
 
 /* ───────── СЕРТИФИКАТ ───────── */
@@ -269,7 +269,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ───────── КАК ДОБРАТЬСЯ ───────── */
 .route{display:grid;gap:22px}
-.map{position:relative;margin:0 calc(var(--pad) * -1);height:300px;background:#cfd3d6 url(img/hall-lights.jpg) center/cover;overflow:hidden}
+.map{position:relative;border-radius:22px;height:300px;background:#cfd3d6 url(img/hall-lights.jpg) center/cover;overflow:hidden}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05)}
 .ways{list-style:none}
 .ways li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -321,7 +321,7 @@ footer .legal{font-size:12px;color:#6F777F;margin-top:18px}
   .offer-line{border-top:0;padding-top:0}
   .offer .btns{display:flex}
   .cfg-grid{grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
-  .preview{top:24px;margin:0;aspect-ratio:4/4.6;box-shadow:none}
+  .preview{position:sticky;top:24px;z-index:3;margin:0;aspect-ratio:4/4.6}
   .team{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;margin:0;padding:0}
   .m,.m.small{flex:none;max-width:none}
   .reel figure{flex-basis:32%}
