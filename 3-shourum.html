@@ -425,8 +425,8 @@ footer .legal{font-size:12px;color:#6F777F;margin-top:18px}
         <div class="step-h"><i>1</i><h3>Мастер</h3></div>
         <div class="tier" id="tier" data-v="std" role="group" aria-label="Уровень мастера">
           <span class="knob"></span>
-          <button type="button" data-tier="std" aria-pressed="true">Барбер</button>
-          <button type="button" data-tier="top" aria-pressed="false">ТОП-барбер</button>
+          <button type="button" data-tier="std" aria-pressed="true">Барбер · Джони</button>
+          <button type="button" data-tier="top" aria-pressed="false">ТОП · Али, Жусуп</button>
         </div>
         <div class="masters-pick" id="mpick" role="group" aria-label="Конкретный мастер"></div>
       </div>
@@ -491,8 +491,8 @@ footer .legal{font-size:12px;color:#6F777F;margin-top:18px}
       <li><b>Нарды</b><span>Для неспешных</span></li>
       <li><b>Мытьё головы</b><span>До и после стрижки</span></li>
       <li><b>Советы по уходу</b><span>Как укладывать дома</span></li>
-      <li><b>Детская комната</b><span>Пока папа в кресле</span></li>
-      <li><b>Можно с собакой</b><span>Wi-Fi, доступно для колясок</span></li>
+      <li><b>Wi-Fi</b><span>Для гостей</span></li>
+      <li><b>Парковка</b><span>Рядом и недорого</span></li>
     </ul>
     <p class="kit-more">Для взрослых гостей найдётся кое-что покрепче. Спросите у администратора.</p>
     <div class="kit-photos">
@@ -659,7 +659,7 @@ const EXTRA = [
   {k:"style",t:"Укладка", p:[800,1190], m:15, pv:"extra"}
 ];
 const CAPS = {master:"Мастера «Гаража» за работой", hair:"Стрижка: чистые переходы и форма", beard:"Борода: бритва и горячее полотенце", shave:"Опасное бритьё", kid:"Детская стрижка", extra:"Уход и мытьё головы"};
-const st = {tier:"std", master:null, hair:"men", beard:"none", extra:new Set()};
+const st = {tier:"std", master:4406541, hair:"men", beard:"none", extra:new Set()};
 const fmt = n => n.toLocaleString("ru-RU").replace(/ /g," ") + " ₽";
 const $ = s => document.querySelector(s);
 const ti = () => st.tier === "top" ? 1 : 0;
@@ -676,7 +676,7 @@ function renderOpts(){
 }
 function renderMasters(){
   const any = (tier,label,sub) => `<button type="button" class="mp" data-any="${tier}" aria-pressed="false"><span class="any">${label}</span>${sub}</button>`;
-  $("#mpick").innerHTML = any("std","Любой","Свободный<small>барбер</small>") + any("top","ТОП","Любой<small>ТОП-барбер</small>") +
+  $("#mpick").innerHTML = any("top","ТОП","Любой<small>Али или Жусуп</small>") +
     MASTERS.map(m=>`<button type="button" class="mp" data-id="${m.id}" aria-pressed="false"><span class="ph"><img src="${m.img}" alt=""></span>${m.name}<small>${m.tier==="top"?"ТОП":"барбер"}</small></button>`).join("");
   $("#team-list").innerHTML = MASTERS.map((m,i)=>`
     <article class="m${i>2?" small":""}">
@@ -729,7 +729,7 @@ function sync(){
   $("#book").href = YC + (st.master ? "m"+st.master : "");
 }
 document.addEventListener("click", e=>{
-  const tb=e.target.closest("#tier button"); if(tb){ st.tier=tb.dataset.tier; st.master=null; sync(); setPreview("master"); return; }
+  const tb=e.target.closest("#tier button"); if(tb){ st.tier=tb.dataset.tier; st.master= st.tier==="std" ? 4406541 : null; sync(); setPreview("master"); return; }
   const mp=e.target.closest(".mp");
   if(mp){ if(mp.dataset.id){ const m=MASTERS.find(x=>x.id===+mp.dataset.id); st.master=m.id; st.tier=m.tier; } else { st.master=null; st.tier=mp.dataset.any; } sync(); setPreview("master"); return; }
   const op=e.target.closest(".opt");
