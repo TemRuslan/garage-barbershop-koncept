@@ -15,7 +15,7 @@ iframe{display:block;width:100%;height:100%;border:0;background:#0e1013}
 .tip[hidden]{display:none}
 @media(min-width:700px){.sw{right:calc(50% - 260px)}.tip{right:calc(50% - 214px)}}
 </style></head><body>
-<iframe id="v" src="1-plitki.html?v=5" title="Вариант дизайна"></iframe>
+<iframe id="v" src="1-plitki.html?v=6" title="Вариант дизайна"></iframe>
 <nav class="sw" id="sw" aria-label="Варианты дизайна">
  <button aria-pressed="true" data-f="1-plitki.html" data-n="Плитки" title="Плитки">1</button>
  <button data-f="2-steklo.html" data-n="Стекло" title="Стекло">2</button>
@@ -25,7 +25,7 @@ iframe{display:block;width:100%;height:100%;border:0;background:#0e1013}
 </nav>
 <div class="tip" id="tip">Варианты дизайна: 1–5</div>
 <script>
-const V='5';const bs=[...document.querySelectorAll('.sw button')],v=document.getElementById('v'),sw=document.getElementById('sw'),tip=document.getElementById('tip');
+const V='6';const bs=[...document.querySelectorAll('.sw button')],v=document.getElementById('v'),sw=document.getElementById('sw'),tip=document.getElementById('tip');
 let t;function say(s){tip.textContent=s;tip.hidden=false;tip.style.opacity=1;clearTimeout(t);t=setTimeout(()=>{tip.style.opacity=0;setTimeout(()=>tip.hidden=true,400);sw.classList.add('dim')},1800)}
 function show(b){bs.forEach(x=>x.setAttribute('aria-pressed',x===b));v.src=b.dataset.f+'?v='+V;try{history.replaceState(null,'','#'+(bs.indexOf(b)+1))}catch(e){};sw.classList.remove('dim');say(b.dataset.n)}
 bs.forEach(b=>b.onclick=()=>show(b));
