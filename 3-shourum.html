@@ -43,7 +43,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{padding:0 var(--pad);max-width:1180px;margin:0 auto}
 .h2{font-family:var(--wide);font-weight:700;font-size:clamp(26px,7.2vw,46px);line-height:1.08;letter-spacing:-.01em}
 .lead{color:var(--steel);font-size:17px;max-width:36em}
-.sec{padding:64px 0 0}
+.sec{padding-top:64px}
 .sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
 
 .btn{
@@ -322,7 +322,7 @@ footer .legal{font-size:12px;color:#6F777F;margin-top:18px}
   .offer .btns{display:flex}
   .cfg-grid{grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
   .preview{position:sticky;top:24px;z-index:3;margin:0;aspect-ratio:4/4.6}
-  .team{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;margin:0;padding:0}
+  .team{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0}
   .m,.m.small{flex:none;max-width:none}
   .reel figure{flex-basis:32%}
   .reel figure.wide{flex-basis:64%;aspect-ratio:auto}
@@ -399,7 +399,6 @@ footer .legal{font-size:12px;color:#6F777F;margin-top:18px}
     <a class="slot" href="https://n15886.yclients.com/company/34486/personal/menu?o=m835553"><img src="img/m-ali.jpg" alt=""><div><b>15:30</b><span>сегодня · Али</span></div></a>
     <a class="slot" href="https://n15886.yclients.com/company/34486/personal/menu?o=m4406541"><img src="img/m-dzhoni.jpg" alt=""><div><b>17:00</b><span>сегодня · Джони</span></div></a>
     <a class="slot" href="https://n15886.yclients.com/company/34486/personal/menu?o=m4249041"><img src="img/m-zhusup.jpg" alt=""><div><b>19:30</b><span>сегодня · Жусуп</span></div></a>
-    <a class="slot" href="https://n15886.yclients.com/company/34486/personal/menu?o=m3777899"><img src="img/m-emin.jpg" alt=""><div><b>10:00</b><span>завтра · Эмин</span></div></a>
   </div>
   <p class="note">В макете пример. На сайте окна будут подтягиваться из YCLIENTS.</p>
 </section>
@@ -456,7 +455,7 @@ footer .legal{font-size:12px;color:#6F777F;margin-top:18px}
 <section class="sec wrap" id="team" aria-labelledby="team-h">
   <div class="sec-head">
     <h2 class="h2" id="team-h">Команда</h2>
-    <p class="lead">Барберы с опытом от 5 до 12 лет. У каждого рейтинг 5,0. К нам возвращаются годами: «хожу к Жусупу уже около восьми лет».</p>
+    <p class="lead">Три барбера с опытом от 6 до 12 лет. У каждого рейтинг 5,0. К нам возвращаются годами: «хожу к Жусупу уже около восьми лет».</p>
   </div>
   <div class="team" id="team-list"></div>
 </section>
@@ -635,11 +634,7 @@ const YC = "https://n15886.yclients.com/company/34486/personal/menu?o=";
 const MASTERS = [
   {id:835553,  name:"Али",   tier:"top", role:"ТОП-барбер", exp:"12+ лет", rev:213, img:"img/m-ali.jpg",    txt:"Естественные текстурные стрижки, борода и опасное бритьё."},
   {id:4249041, name:"Жусуп", tier:"top", role:"ТОП-барбер, основатель", exp:"10+ лет", rev:51, img:"img/m-zhusup.jpg", txt:"Машинку взял в руки в 12 лет. Подбирает форму под тип волос."},
-  {id:4406541, name:"Джони", tier:"std", role:"Барбер", exp:"6+ лет", rev:47, img:"img/m-dzhoni.jpg", txt:"Безупречное моделирование бороды. Классика и современные стрижки."},
-  {id:5294010, name:"Андрей",tier:"std", role:"Барбер", exp:"", rev:41, img:"img/m-andrey.jpg", txt:"Современные формы и удлинённые стрижки."},
-  {id:3777899, name:"Эмин",  tier:"std", role:"Барбер", exp:"5+ лет", rev:38, img:"img/m-emin.jpg", txt:"Стрижки любой сложности, фейды и hair tattoo."},
-  {id:5143719, name:"Мэри",  tier:"std", role:"Барбер", exp:"6+ лет", rev:4, img:"img/m-meri.jpg", txt:"Короткие стрижки, аккуратные переходы, уход."},
-  {id:5008362, name:"Мурад", tier:"std", role:"Барбер", exp:"", rev:0, img:"img/m-murad.jpg", txt:"Классические и современные мужские стрижки."}
+  {id:4406541, name:"Джони", tier:"std", role:"Барбер", exp:"6+ лет", rev:47, img:"img/m-dzhoni.jpg", txt:"Безупречное моделирование бороды. Классика и современные стрижки."}
 ];
 /* цены: [барбер, ТОП]; время в минутах — примерное */
 const HAIR = [
