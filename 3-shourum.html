@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>3 · Шоурум</title>
+<meta name="description" content="Барбершоп «Гараж» на Ленинском проспекте у метро Вавиловская. Мужские стрижки, моделирование бороды, опасное бритьё. 5,0 на Яндекс Картах. −20 % на первый визит.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --concrete:#E4E7E9;
+  --paper:#F3F4F5;
+  --white:#FBFBFC;
+  --silver:#C3C8CD;
+  --line:#CDD2D6;
+  --steel:#68707A;
+  --graphite:#1C2024;
+  --brass:#9C7F48;
+  --wide:"Unbounded", "Arial Black", sans-serif;
+  --text:"Onest", system-ui, -apple-system, sans-serif;
+  --pad:20px;
+  --bar:76px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
+body{
+  font-family:var(--text);color:var(--graphite);background:var(--concrete);
+  font-size:16px;line-height:1.5;overflow-x:clip;
+  padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom));
+}
+body::before{ /* лёгкая фактура бетона */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .42 0 0 0 0 .45 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+main,header,footer{position:relative;z-index:1}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+.wrap{padding:0 var(--pad);max-width:1180px;margin:0 auto}
+.h2{font-family:var(--wide);font-weight:700;font-size:clamp(26px,7.2vw,46px);line-height:1.08;letter-spacing:-.01em}
+.lead{color:var(--steel);font-size:17px;max-width:36em}
+.sec{padding:72px 0 0}
+.sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  height:54px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;
+  text-decoration:none;white-space:nowrap;transition:background .25s,color .25s,transform .2s;
+}
+.btn:active{transform:scale(.98)}
+.btn-dark{background:var(--graphite);color:var(--white)}
+.btn-dark:hover{background:#2c3238}
+.btn-ghost{border:1.5px solid currentColor}
+.btn-light{background:var(--white);color:var(--graphite)}
+
+/* ───────── ШАПКА ───────── */
+.top{position:absolute;top:0;left:0;right:0;z-index:5;color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:36px;height:36px;filter:brightness(0) invert(1)}
+.brand b{font-family:var(--wide);font-weight:500;font-size:13px;letter-spacing:.12em}
+.top-tel{font-weight:500;font-size:15px;text-decoration:none;opacity:.9}
+
+/* ───────── ПЕРВЫЙ ЭКРАН ───────── */
+.hero{position:relative;background:#1a1d20;color:#fff;overflow:hidden}
+.hero-img{position:relative;height:min(78svh,760px);min-height:520px}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:28% 55%;filter:grayscale(1) contrast(1.08) brightness(.92);animation:settle 2.4s cubic-bezier(.2,.7,.1,1) both}
+@keyframes settle{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,23,26,.55) 0%,rgba(20,23,26,0) 28%,rgba(20,23,26,0) 50%,rgba(20,23,26,.88) 100%)}
+.award{
+  position:absolute;z-index:2;top:78px;left:var(--pad);display:flex;align-items:center;gap:10px;
+  padding:8px 14px 8px 8px;border-radius:999px;background:rgba(251,251,252,.14);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;line-height:1.2;
+}
+.award span:first-child{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#FFCC00;color:#1c2024;font-weight:700;font-size:13px}
+.hero-title{position:absolute;z-index:2;left:0;right:0;bottom:22px}
+.hero-title p{font-size:15px;opacity:.85;margin-bottom:6px}
+.hero-title h1{font-family:var(--wide);font-weight:800;line-height:.9;letter-spacing:-.02em}
+.hero-title h1 .word{display:block;line-height:1.02;padding-bottom:.06em;font-size:clamp(64px,21vw,210px);animation:rise 1.4s .35s cubic-bezier(.2,.7,.1,1) both}
+.hero-title h1 .sub{display:block;font-family:var(--text);font-weight:500;font-size:17px;line-height:1.35;letter-spacing:0;margin-top:14px;opacity:.92}
+@keyframes rise{from{transform:translateY(14px)}to{transform:none}}
+
+.specs{background:var(--white);color:var(--graphite)}
+.specs ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr)}
+.specs li{padding:22px 0 20px;border-right:1px solid var(--line);padding-left:14px}
+.specs li:first-child{padding-left:0}
+.specs li:last-child{border-right:0}
+.specs b{display:block;font-family:var(--wide);font-weight:600;font-size:clamp(22px,6.4vw,34px);line-height:1;letter-spacing:-.02em}
+.specs b small{font-size:.5em;font-weight:500;margin-left:2px}
+.specs span{display:block;font-size:12.5px;color:var(--steel);margin-top:8px;line-height:1.3}
+.offer{background:var(--white);padding:4px 0 32px}
+.offer .wrap{display:flex;flex-direction:column;gap:18px}
+.offer-line{display:flex;align-items:baseline;gap:14px;border-top:1px solid var(--line);padding-top:20px}
+.offer-line b{font-family:var(--wide);font-weight:700;font-size:40px;line-height:1;color:var(--graphite)}
+.offer-line p{font-size:15px;color:var(--steel);line-height:1.35}
+.offer-line p strong{color:var(--graphite);font-weight:600;display:block;font-size:16px}
+.offer .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.offer .btn{padding:0 12px}
+
+/* ───────── БЛИЖАЙШИЕ ОКНА ───────── */
+.slots{padding-top:44px}
+.slots h2{font-family:var(--wide);font-weight:600;font-size:18px;margin-bottom:14px}
+.slot-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:0 var(--pad) 4px;scroll-snap-type:x mandatory}
+.slot-row::-webkit-scrollbar{display:none}
+.slot{
+  flex:0 0 auto;scroll-snap-align:start;display:flex;align-items:center;gap:12px;
+  padding:10px 18px 10px 10px;border-radius:999px;background:var(--white);border:1px solid var(--line);
+  text-decoration:none;transition:border-color .2s;
+}
+.slot:hover{border-color:var(--graphite)}
+.slot img{width:40px;height:40px;border-radius:50%;object-fit:cover;filter:grayscale(1)}
+.slot b{display:block;font-family:var(--wide);font-weight:600;font-size:17px;line-height:1.1}
+.slot span{font-size:13px;color:var(--steel)}
+.note{font-size:12px;color:var(--steel);margin-top:10px}
+
+/* ───────── КОНФИГУРАТОР ───────── */
+.cfg{padding-top:84px}
+.cfg-grid{display:grid;gap:28px}
+.cfg-grid>*,.kids>*,.cert>*,.route>*{min-width:0}
+.preview{position:sticky;top:0;z-index:3;align-self:start;margin:0 calc(var(--pad) * -1);aspect-ratio:16/10;overflow:hidden;background:#cfd3d6;box-shadow:0 12px 24px -18px rgba(28,32,36,.5)}
+.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s ease,transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.preview img.on{opacity:1;transform:none}
+.preview figcaption{
+  position:absolute;left:var(--pad);bottom:16px;z-index:2;color:#fff;font-size:13px;
+  padding:7px 12px;border-radius:999px;background:rgba(28,32,36,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.step{border-top:1px solid var(--line);padding-top:20px}
+.step+.step{margin-top:28px}
+.step-h{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.step-h i{font-style:normal;font-family:var(--wide);font-size:13px;color:var(--steel)}
+.step-h h3{font-family:var(--wide);font-weight:600;font-size:19px}
+.tier{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:999px;padding:4px;position:relative;margin-bottom:14px}
+.tier button{position:relative;z-index:1;height:46px;border-radius:999px;font-weight:600;font-size:15px;transition:color .3s}
+.tier button[aria-pressed="true"]{color:var(--white)}
+.tier .knob{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--graphite);transition:transform .45s cubic-bezier(.3,.8,.2,1)}
+.tier[data-v="top"] .knob{transform:translateX(100%)}
+.masters-pick{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:4px var(--pad) 6px}
+.masters-pick::-webkit-scrollbar{display:none}
+.mp{flex:0 0 auto;width:68px;text-align:center;font-size:13px;line-height:1.2}
+.mp span.ph{display:block;width:62px;height:62px;margin:0 auto 7px;border-radius:50%;overflow:hidden;outline:2px solid transparent;outline-offset:3px;transition:outline-color .25s}
+.mp img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .3s}
+.mp[aria-pressed="true"] span.ph{outline-color:var(--graphite)}
+.mp[aria-pressed="true"] img{filter:none}
+.mp small{display:block;color:var(--steel);font-size:11px;margin-top:2px}
+.mp .any{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--paper);font-family:var(--wide);font-size:12px;margin:0 auto 7px;outline:2px solid transparent;outline-offset:3px;transition:outline-color .25s}
+.mp[aria-pressed="true"] .any{outline-color:var(--graphite)}
+
+.opts{list-style:none;display:flex;flex-direction:column}
+.opt{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:left;
+  padding:15px 2px;border-bottom:1px solid var(--line);font-size:16px;
+}
+.opt .t{display:flex;align-items:center;gap:14px}
+.opt .t em{font-style:normal;display:block;font-size:13px;color:var(--steel);margin-top:2px}
+.opt .dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--silver);position:relative;transition:border-color .25s}
+.opt .dot::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--graphite);transform:scale(0);transition:transform .3s cubic-bezier(.3,.8,.2,1.4)}
+.opt[aria-pressed="true"] .dot{border-color:var(--graphite)}
+.opt[aria-pressed="true"] .dot::after{transform:scale(1)}
+.opt.chk .dot{border-radius:7px}
+.opt.chk .dot::after{border-radius:3px}
+.opt .p{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;transition:opacity .3s}
+.combo{font-size:13px;color:var(--brass);min-height:20px;margin-top:10px;transition:opacity .3s}
+
+/* ───────── МАСТЕРА ───────── */
+.team{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:0 var(--pad) 8px}
+.team::-webkit-scrollbar{display:none}
+.m{flex:0 0 78%;max-width:340px;scroll-snap-align:start;background:var(--white)}
+.m .ph{aspect-ratio:4/5;overflow:hidden;background:var(--silver)}
+.m img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .8s}
+.m:hover img{filter:grayscale(0);transform:scale(1.02)}
+.m .body{padding:18px 18px 20px}
+.m h3{font-family:var(--wide);font-weight:600;font-size:22px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.m h3 small{font-family:var(--text);font-size:13px;font-weight:500;color:var(--steel)}
+.m .role{font-size:14px;color:var(--steel);margin:2px 0 12px}
+.m p{font-size:15px;line-height:1.45;min-height:3em}
+.m .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.m .row span{font-size:13px;color:var(--steel)}
+.m .row a{font-weight:600;font-size:15px;text-decoration:none;border-bottom:1.5px solid}
+.m.small{flex-basis:56%}
+.m.small h3{font-size:18px}
+
+/* ───────── САЛОН ───────── */
+.salon{padding-top:84px}
+.reel{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel figure{flex:0 0 86%;scroll-snap-align:center;position:relative;aspect-ratio:3/4;overflow:hidden;background:#222}
+.reel figure.wide{flex-basis:100%;aspect-ratio:4/3.6}
+.reel img{width:100%;height:100%;object-fit:cover}
+.reel figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px var(--pad) 20px;color:#fff;background:linear-gradient(transparent,rgba(18,20,23,.82))}
+.reel figcaption b{display:block;font-family:var(--wide);font-weight:600;font-size:20px;line-height:1.15}
+.reel figcaption span{font-size:14px;opacity:.85}
+.reel-hint{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;color:var(--steel)}
+.dots{display:flex;gap:6px}
+.dots i{width:18px;height:2px;background:var(--silver);transition:background .3s,width .3s}
+.dots i.on{background:var(--graphite);width:30px}
+
+/* ───────── КОМПЛЕКТАЦИЯ ───────── */
+.kit{background:var(--graphite);color:var(--white);margin-top:84px;padding:64px 0 60px}
+.kit .lead{color:#AEB5BC}
+.kit-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:8px}
+.kit-list li{padding:16px 0;border-bottom:1px solid #353B42;font-size:15px;line-height:1.3}
+.kit-list li b{display:block;font-weight:600;font-size:16px;color:#fff;margin-bottom:3px}
+.kit-list li span{color:#AEB5BC;font-size:13.5px}
+.kit-more{margin-top:22px;font-size:14px;color:#AEB5BC}
+.kit-photos{display:grid;grid-template-columns:1.3fr 1fr;gap:4px;margin-top:32px}
+.kit-photos img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1.1}
+
+/* ───────── ДЕТИ ───────── */
+.kids{display:grid;gap:22px}
+.kids .ph{aspect-ratio:4/4.4;overflow:hidden;margin:0 calc(var(--pad) * -1)}
+.kids .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.price-rows{list-style:none;margin-top:4px}
+.price-rows li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.price-rows li span{color:var(--steel);font-size:14px;display:block}
+.price-rows li b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* ───────── ОТЗЫВЫ ───────── */
+.score{display:flex;align-items:flex-end;gap:18px;margin-bottom:26px}
+.score b{font-family:var(--wide);font-weight:700;font-size:76px;line-height:.85;letter-spacing:-.03em}
+.score .stars{color:var(--brass);letter-spacing:2px;font-size:18px}
+.score p{font-size:14px;color:var(--steel);line-height:1.35}
+.bars{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;margin-bottom:34px}
+.bars li{font-size:13px;color:var(--steel)}
+.bars li div{display:flex;justify-content:space-between;color:var(--graphite);font-weight:500;font-size:14px}
+.bars li i{display:block;height:3px;background:var(--line);margin-top:7px;position:relative}
+.bars li i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--v);background:var(--graphite)}
+.quotes{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:0 var(--pad) 6px}
+.quotes::-webkit-scrollbar{display:none}
+.q{flex:0 0 84%;max-width:380px;scroll-snap-align:start;background:var(--white);padding:24px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.q blockquote{font-size:18px;line-height:1.45}
+.q cite{font-style:normal;font-size:13px;color:var(--steel)}
+.q cite b{color:var(--graphite);font-weight:600;font-size:14px;display:block}
+.to-maps{display:inline-block;margin-top:20px;font-weight:600;text-decoration:none;border-bottom:1.5px solid}
+
+/* ───────── ПРЕДЛОЖЕНИЯ ───────── */
+.deals{list-style:none}
+.deal{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}
+.deal b{font-family:var(--wide);font-weight:700;font-size:28px;line-height:1;letter-spacing:-.02em}
+.deal b small{font-size:13px;font-weight:500;display:block;margin-top:6px;letter-spacing:0;font-family:var(--text);color:var(--steel)}
+.deal h3{font-size:17px;font-weight:600;margin-bottom:3px}
+.deal p{font-size:14.5px;color:var(--steel);line-height:1.4}
+.deal.main{background:var(--graphite);color:var(--white);padding:24px 20px;border:0;margin-bottom:6px}
+.deal.main p,.deal.main b small{color:#AEB5BC}
+
+/* ───────── СЕРТИФИКАТ ───────── */
+.cert{display:grid;gap:26px}
+.card3d{perspective:900px;padding:8px 0}
+.card{
+  aspect-ratio:1.586;border-radius:18px;padding:22px;position:relative;overflow:hidden;color:#1c2024;
+  background:linear-gradient(115deg,#f4f6f7 0%,#c9ced3 22%,#eef0f2 38%,#a8afb6 58%,#e6e9eb 76%,#b9bfc5 100%);
+  box-shadow:0 30px 60px -28px rgba(28,32,36,.55),inset 0 1px 0 rgba(255,255,255,.8);
+  transform:rotateX(8deg) rotateY(-10deg);transition:transform .6s cubic-bezier(.2,.7,.1,1);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.6) 48%,transparent 60%);transform:translateX(-60%);animation:shine 5s 1.5s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(-70%)}100%{transform:translateX(80%)}}
+.card:hover{transform:none}
+.card .lg{display:flex;align-items:center;gap:10px;font-family:var(--wide);font-size:12px;letter-spacing:.14em}
+.card .lg img{width:32px;height:32px;filter:brightness(0) saturate(0) opacity(.85)}
+.card .val{font-family:var(--wide);font-weight:700;font-size:clamp(34px,10vw,48px);letter-spacing:-.02em;line-height:1;transition:opacity .25s}
+.card .val small{font-family:var(--text);font-weight:500;font-size:13px;display:block;letter-spacing:0;margin-bottom:6px;color:#4a5157}
+.nominals{display:flex;gap:8px;flex-wrap:wrap}
+.nominals button{height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--silver);font-weight:600;transition:all .25s}
+.nominals button[aria-pressed="true"]{background:var(--graphite);border-color:var(--graphite);color:#fff}
+
+/* ───────── КАК ДОБРАТЬСЯ ───────── */
+.route{display:grid;gap:22px}
+.map{position:relative;margin:0 calc(var(--pad) * -1);height:300px;background:#cfd3d6 url(img/hall-lights.jpg) center/cover;overflow:hidden}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05)}
+.ways{list-style:none}
+.ways li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ways li b{font-family:var(--wide);font-weight:600;font-size:18px;min-width:76px;line-height:1.2}
+.ways li p{font-size:15px;line-height:1.4}
+.ways li p span{color:var(--steel);display:block;font-size:14px}
+.near{font-size:14px;color:var(--steel);line-height:1.55}
+
+/* ───────── ПОДВАЛ ───────── */
+footer{background:var(--graphite);color:#C9CED3;margin-top:84px;padding:56px 0 40px}
+footer .big{font-family:var(--wide);font-weight:700;font-size:clamp(30px,8.5vw,52px);color:#fff;line-height:1.05;margin-bottom:24px}
+footer .contacts{display:grid;gap:16px;margin-bottom:30px}
+footer .contacts a{text-decoration:none;font-size:20px;color:#fff;font-weight:500}
+footer .contacts span{display:block;font-size:13px;color:#8E969E}
+footer .seo{font-size:13px;color:#8E969E;line-height:1.6;border-top:1px solid #353B42;padding-top:22px}
+footer .legal{font-size:12px;color:#6F777F;margin-top:18px}
+
+/* ───────── НИЖНЯЯ ПАНЕЛЬ ───────── */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(251,251,252,.86);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  border-top:1px solid rgba(195,200,205,.7);
+}
+.bar-in{display:flex;gap:8px;align-items:center;max-width:720px;margin:0 auto}
+.bar .book{flex:1;height:56px;border-radius:999px;background:var(--graphite);color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 20px;overflow:hidden;position:relative}
+.bar .book .sum{display:none;flex-direction:column;line-height:1.15;text-align:left}
+.bar .book .sum b{font-family:var(--wide);font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
+.bar .book .sum span{font-size:12px;color:#AEB5BC}
+.bar .book .lbl{font-weight:600;font-size:16px}
+.bar.cfg-on .book{justify-content:space-between}
+.bar.cfg-on .book .sum{display:flex}
+.bar .ic{flex:0 0 56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);color:var(--graphite)}
+.bar .ic svg{width:22px;height:22px}
+.bump{animation:bump .45s cubic-bezier(.3,.8,.2,1.4)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+/* ───────── ДЕСКТОП ───────── */
+@media (min-width:900px){
+  :root{--pad:40px}
+  .sec,.cfg,.salon{padding-top:120px}
+  .hero-img{height:min(86vh,860px)}
+  .award{top:90px}
+  .hero-title{bottom:40px}
+  .hero-title h1 .word{font-size:clamp(120px,15vw,230px)}
+  .specs ul{grid-template-columns:repeat(4,1fr)}
+  .specs li{padding:30px 0 28px 28px}
+  .offer .wrap{flex-direction:row;align-items:center;justify-content:space-between}
+  .offer-line{border-top:0;padding-top:0}
+  .offer .btns{display:flex}
+  .cfg-grid{grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+  .preview{top:24px;margin:0;aspect-ratio:4/4.6;box-shadow:none}
+  .team{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;margin:0;padding:0}
+  .m,.m.small{flex:none;max-width:none}
+  .reel figure{flex-basis:32%}
+  .reel figure.wide{flex-basis:64%;aspect-ratio:auto}
+  .kit-list{grid-template-columns:repeat(4,1fr)}
+  .kit-photos{grid-template-columns:2fr 1fr 1fr}
+  .kit-photos img{aspect-ratio:1.2}
+  .kids,.cert,.route{grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .kids .ph,.map{margin:0}
+  .map{height:440px}
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0}
+  .q{max-width:none}
+  .bars{grid-template-columns:repeat(4,1fr)}
+  .deals{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+  .deal.main{grid-column:1/-1}
+  footer .contacts{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Барбершоп Гараж"><img src="img/logo.svg" alt=""><b>ГАРАЖ</b></a>
+    <a class="top-tel" href="tel:+74996776741">+7 499 677-67-41</a>
+  </div>
+</header>
+
+<main>
+<!-- ═════════ ПЕРВЫЙ ЭКРАН ═════════ -->
+<section class="hero">
+  <div class="hero-img">
+    <img src="img/hall-mercedes.jpg" alt="Зал барбершопа «Гараж»: настоящий Mercedes, люстры из шин и круглые зеркала" fetchpriority="high">
+    <div class="award"><span>5,0</span><span>Хорошее место 2026<br>по версии Яндекс Карт</span></div>
+    <div class="hero-title">
+      <div class="wrap">
+        <p>Барбершоп на Ленинском проспекте</p>
+        <h1><span class="word">Гараж</span><span class="sub">Мужские стрижки и борода у метро Вавиловская</span></h1>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="specs" aria-label="Коротко о барбершопе">
+  <div class="wrap">
+    <ul>
+      <li><b>5,0</b><span>696 оценок на Яндекс Картах</span></li>
+      <li><b>380<small>м</small></b><span>от метро Вавиловская</span></li>
+      <li><b>12<small>лет</small></b><span>стаж нашего ТОП-барбера</span></li>
+      <li class="desk-only" hidden><b>9–21</b><span>каждый день, без выходных</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="offer">
+  <div class="wrap">
+    <div class="offer-line">
+      <b>−20%</b>
+      <p><strong>На первое посещение</strong>Любая услуга, любой мастер</p>
+    </div>
+    <div class="btns">
+      <a class="btn btn-dark" href="https://n15886.yclients.com/company/34486/personal/menu?o=">Записаться</a>
+      <a class="btn btn-ghost" href="#cfg">Собрать визит</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ ОКНА ═════════ -->
+<section class="slots wrap" aria-labelledby="slots-h">
+  <h2 id="slots-h">Ближайшие свободные окна</h2>
+  <div class="slot-row">
+    <a class="slot" href="https://n15886.yclients.com/company/34486/personal/menu?o=m835553"><img src="img/m-ali.jpg" alt=""><div><b>15:30</b><span>сегодня · Али</span></div></a>
+    <a class="slot" href="https://n15886.yclients.com/company/34486/personal/menu?o=m4406541"><img src="img/m-dzhoni.jpg" alt=""><div><b>17:00</b><span>сегодня · Джони</span></div></a>
+    <a class="slot" href="https://n15886.yclients.com/company/34486/personal/menu?o=m4249041"><img src="img/m-zhusup.jpg" alt=""><div><b>19:30</b><span>сегодня · Жусуп</span></div></a>
+    <a class="slot" href="https://n15886.yclients.com/company/34486/personal/menu?o=m3777899"><img src="img/m-emin.jpg" alt=""><div><b>10:00</b><span>завтра · Эмин</span></div></a>
+  </div>
+  <p class="note">В макете пример. На сайте окна будут подтягиваться из YCLIENTS.</p>
+</section>
+
+<!-- ═════════ КОНФИГУРАТОР ═════════ -->
+<section class="cfg wrap" id="cfg" aria-labelledby="cfg-h">
+  <div class="sec-head">
+    <h2 class="h2" id="cfg-h">Соберите свой визит</h2>
+    <p class="lead">Выберите мастера и услуги. Цена и время считаются сразу, запись в один шаг.</p>
+  </div>
+  <div class="cfg-grid">
+    <figure class="preview" aria-hidden="true">
+      <img data-k="master" src="img/shot-two.jpg" alt="" class="on">
+      <img data-k="hair" src="img/shot-scissors.jpg" alt="">
+      <img data-k="beard" src="img/shot-razor.jpg" alt="">
+      <img data-k="shave" src="img/shot-headshave.jpg" alt="">
+      <img data-k="kid" src="img/work-kid.jpg" alt="">
+      <img data-k="extra" src="img/shot-wash.jpg" alt="">
+      <figcaption id="pv-cap">Мастера «Гаража» за работой</figcaption>
+    </figure>
+
+    <div>
+      <div class="step">
+        <div class="step-h"><i>1</i><h3>Мастер</h3></div>
+        <div class="tier" id="tier" data-v="std" role="group" aria-label="Уровень мастера">
+          <span class="knob"></span>
+          <button type="button" data-tier="std" aria-pressed="true">Барбер</button>
+          <button type="button" data-tier="top" aria-pressed="false">ТОП-барбер</button>
+        </div>
+        <div class="masters-pick" id="mpick" role="group" aria-label="Конкретный мастер"></div>
+      </div>
+
+      <div class="step">
+        <div class="step-h"><i>2</i><h3>Стрижка</h3></div>
+        <ul class="opts" id="o-hair"></ul>
+      </div>
+
+      <div class="step">
+        <div class="step-h"><i>3</i><h3>Борода и бритьё</h3></div>
+        <ul class="opts" id="o-beard"></ul>
+        <p class="combo" id="combo"></p>
+      </div>
+
+      <div class="step">
+        <div class="step-h"><i>4</i><h3>Добавить к визиту</h3></div>
+        <ul class="opts" id="o-extra"></ul>
+        <p class="note">Время примерное. Точное мастер подскажет при записи.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ МАСТЕРА ═════════ -->
+<section class="sec wrap" id="team" aria-labelledby="team-h">
+  <div class="sec-head">
+    <h2 class="h2" id="team-h">Команда</h2>
+    <p class="lead">Барберы с опытом от 5 до 12 лет. У каждого рейтинг 5,0. К нам возвращаются годами: «хожу к Жусупу уже около восьми лет».</p>
+  </div>
+  <div class="team" id="team-list"></div>
+</section>
+
+<!-- ═════════ САЛОН ═════════ -->
+<section class="salon" aria-labelledby="salon-h">
+  <div class="wrap sec-head">
+    <h2 class="h2" id="salon-h">Салон, в который хочется вернуться</h2>
+    <p class="lead">Настоящий гараж: бетон, хром, свет. И отдельный мир внутри мегаполиса, как пишут гости.</p>
+  </div>
+  <div class="reel" id="reel">
+    <figure class="wide"><img src="img/hall-mercedes.jpg" alt="Mercedes в зале барбершопа" loading="lazy"><figcaption><b>Mercedes прямо в зале</b><span>Не макет. Настоящая машина</span></figcaption></figure>
+    <figure><img src="img/hall-lights.jpg" alt="Зал со светящимися линиями на потолке" loading="lazy"><figcaption><b>Свет как в боксе</b><span>Линии на потолке, бетонные стены</span></figcaption></figure>
+    <figure><img src="img/crew-chain.jpg" alt="Стена из цепей" loading="lazy" style="object-position:30% 50%"><figcaption><b>Стена из цепей</b><span>И косметика American Crew</span></figcaption></figure>
+    <figure><img src="img/wheel-table.jpg" alt="Стол из колёсного диска" loading="lazy"><figcaption><b>Стол из колёсного диска</b><span>Здесь ждут свою очередь с кофе</span></figcaption></figure>
+    <figure><img src="img/clippers.jpg" alt="Хромированные машинки для стрижки" loading="lazy"><figcaption><b>Инструмент в идеальном состоянии</b><span>Хром, сталь, опасная бритва</span></figcaption></figure>
+  </div>
+  <div class="wrap reel-hint"><span>Листайте</span><div class="dots" id="dots"></div></div>
+</section>
+
+<!-- ═════════ КОМПЛЕКТАЦИЯ ═════════ -->
+<section class="kit" aria-labelledby="kit-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="kit-h">Входит в каждый визит</h2>
+      <p class="lead">Как базовая комплектация: ничего доплачивать не нужно.</p>
+    </div>
+    <ul class="kit-list">
+      <li><b>Кофе</b><span>Его хвалят в каждом третьем отзыве</span></li>
+      <li><b>Чай</b><span>Чёрный и зелёный</span></li>
+      <li><b>Вода</b><span>С газом и без</span></li>
+      <li><b>Соки</b><span>Для маленьких гостей</span></li>
+      <li><b>PlayStation 5</b><span>Пока ждёте друга</span></li>
+      <li><b>Нарды</b><span>Для неспешных</span></li>
+      <li><b>Мытьё головы</b><span>До и после стрижки</span></li>
+      <li><b>Советы по уходу</b><span>Как укладывать дома</span></li>
+      <li><b>Детская комната</b><span>Пока папа в кресле</span></li>
+      <li><b>Можно с собакой</b><span>Wi-Fi, доступно для колясок</span></li>
+    </ul>
+    <p class="kit-more">Для взрослых гостей найдётся кое-что покрепче. Спросите у администратора.</p>
+    <div class="kit-photos">
+      <img src="img/ps5.jpg" alt="PlayStation 5 на большом экране" loading="lazy">
+      <img src="img/wheel-table.jpg" alt="Зона ожидания" loading="lazy">
+      <img class="d3" src="img/shot-products.jpg" alt="Косметика для бороды" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ ДЕТИ ═════════ -->
+<section class="sec wrap" aria-labelledby="kids-h">
+  <div class="kids">
+    <div class="ph"><img src="img/work-kid.jpg" alt="Детская стрижка мальчику в «Гараже»" loading="lazy"></div>
+    <div>
+      <div class="sec-head">
+        <h2 class="h2" id="kids-h">Отец и сын</h2>
+        <p class="lead">Детская стрижка мальчику от 3 до 12 лет. Мастера умеют найти подход: «с ребёнком 5 лет хорошо входит в контакт».</p>
+      </div>
+      <ul class="price-rows">
+        <li><div>Отец и сын<span>Мужская и детская стрижка</span></div><b>3 000 ₽</b></li>
+        <li><div>Отец и 2 сына<span>Мужская и две детские</span></div><b>4 000 ₽</b></li>
+        <li><div>Детская стрижка<span>Машинка и ножницы, 3–12 лет</span></div><b>1 600 ₽</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ ОТЗЫВЫ ═════════ -->
+<section class="sec wrap" aria-labelledby="rev-h">
+  <div class="sec-head">
+    <h2 class="h2" id="rev-h">Что говорят гости</h2>
+  </div>
+  <div class="score">
+    <b>5,0</b>
+    <div><div class="stars" aria-hidden="true">★★★★★</div><p>696 оценок и 420 отзывов<br>на Яндекс Картах</p></div>
+  </div>
+  <ul class="bars">
+    <li><div><span>Барберы</span><span>99%</span></div><i style="--v:99%"></i></li>
+    <li><div><span>Атмосфера</span><span>100%</span></div><i style="--v:100%"></i></li>
+    <li><div><span>Интерьер</span><span>100%</span></div><i style="--v:100%"></i></li>
+    <li><div><span>Кофе</span><span>100%</span></div><i style="--v:100%"></i></li>
+  </ul>
+  <div class="quotes">
+    <figure class="q"><blockquote>«Жусуп подстриг просто потрясающе! Без преувеличения, это, пожалуй, лучшая стрижка за последние несколько лет.»</blockquote><cite><b>Миша Л.</b>27 октября</cite></figure>
+    <figure class="q"><blockquote>«Я ни разу не тратил на стрижку больше 500 рублей, но, сходив сюда, не пожалел ни единой потраченной копейки.»</blockquote><cite><b>Львов Роман</b>9 октября, о мастере Джони</cite></figure>
+    <figure class="q"><blockquote>«Подстригала сыновей, 14 и 11 лет. Приятная атмосфера, вкусный кофе! Парни остались очень довольны.»</blockquote><cite><b>Юлия Ш.</b>30 октября</cite></figure>
+    <figure class="q"><blockquote>«Встретили от души, согрели чаем с морозного дня… Сделал всё идеально, с учётом моей структуры волос.»</blockquote><cite><b>Михаил Чуваев</b>31 января</cite></figure>
+    <figure class="q"><blockquote>«Пришёл заросший как леший, вышел приличный человек.»</blockquote><cite><b>i.gerera</b>8 октября</cite></figure>
+    <figure class="q"><blockquote>«Атмосферный интерьер, люстры-шины, следят за чистотой… есть возможность недорого запарковаться.»</blockquote><cite><b>Илья Мурашкин</b>18 июня</cite></figure>
+  </div>
+  <a class="to-maps" href="https://yandex.ru/maps/org/garazh/86419475480/reviews/">Все 420 отзывов на Яндекс Картах</a>
+</section>
+
+<!-- ═════════ ПРЕДЛОЖЕНИЯ ═════════ -->
+<section class="sec wrap" aria-labelledby="deals-h">
+  <div class="sec-head"><h2 class="h2" id="deals-h">Специальные условия</h2></div>
+  <ul class="deals">
+    <li class="deal main"><b>−20%<small>скидка</small></b><div><h3>Первое посещение</h3><p>На любую услугу у любого мастера. Просто запишитесь онлайн или позвоните.</p></div></li>
+    <li class="deal"><b>−20%<small>±3 дня</small></b><div><h3>День рождения</h3><p>За 3 дня до и 3 дня после праздника.</p></div></li>
+    <li class="deal"><b>−20%<small>+400 ₽ вам</small></b><div><h3>Приведи друга</h3><p>Другу скидка на первый визит, вам 400 бонусных рублей.</p></div></li>
+    <li class="deal"><b>−10%<small>от 3 человек</small></b><div><h3>Мальчишник</h3><p>Каждому в компании. PS5 и нарды уже ждут.</p></div></li>
+    <li class="deal"><b>1 500<small>рублей</small></b><div><h3>Студентам</h3><p>Стрижка по студенческому, будни 12:00–18:00.</p></div></li>
+    <li class="deal"><b>1 700<small>рублей</small></b><div><h3>Счастливые часы</h3><p>Стрижка у Джони, пн–чт 12:00–16:00.</p></div></li>
+  </ul>
+</section>
+
+<!-- ═════════ СЕРТИФИКАТ ═════════ -->
+<section class="sec wrap" aria-labelledby="cert-h">
+  <div class="cert">
+    <div class="card3d"><div class="card" id="card">
+      <div class="lg"><img src="img/logo.svg" alt="">ГАРАЖ</div>
+      <div class="val" id="card-val"><small>Подарочный сертификат</small>5 000 ₽</div>
+    </div></div>
+    <div>
+      <div class="sec-head">
+        <h2 class="h2" id="cert-h">Подарок, который точно пригодится</h2>
+        <p class="lead">Сертификат на любые услуги. Покупается онлайн за минуту, приходит на почту.</p>
+      </div>
+      <div class="nominals" id="nom" role="group" aria-label="Номинал">
+        <button type="button" data-v="3 000" aria-pressed="false">3 000 ₽</button>
+        <button type="button" data-v="5 000" aria-pressed="true">5 000 ₽</button>
+        <button type="button" data-v="10 000" aria-pressed="false">10 000 ₽</button>
+        <button type="button" data-v="свою сумму" aria-pressed="false">Своя сумма</button>
+      </div>
+      <p style="margin-top:22px"><a class="btn btn-dark" href="https://n15886.yclients.com/company/34486/personal/menu?o=" id="cert-btn">Купить сертификат</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ КАК ДОБРАТЬСЯ ═════════ -->
+<section class="sec wrap" id="route" aria-labelledby="route-h">
+  <div class="route">
+    <div class="map"><iframe title="Барбершоп Гараж на карте" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=37.538643%2C55.681651&z=16&pt=37.538643%2C55.681651%2Cpm2dgm"></iframe></div>
+    <div>
+      <div class="sec-head">
+        <h2 class="h2" id="route-h">Как добраться</h2>
+        <p class="lead">Ленинский проспект, 83 к2. ЖК «Ломоносовский», первый этаж.</p>
+      </div>
+      <ul class="ways">
+        <li><b>5 мин</b><p>Пешком от метро Вавиловская<span>380 метров по прямой</span></p></li>
+        <li><b>P</b><p>Парковка рядом<span>Недорого, гости отмечают в отзывах</span></p></li>
+        <li><b>9–21</b><p>Каждый день<span>Без перерывов и выходных</span></p></li>
+      </ul>
+      <p style="margin:22px 0 18px"><a class="btn btn-dark" href="https://yandex.ru/maps/?rtext=~55.681651,37.538643&rtt=pd">Построить маршрут</a></p>
+      <p class="near">Удобно из Ломоносовского и Гагаринского районов, от Академической, Профсоюзной, Университета, проспекта Вернадского и Черёмушек.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">До встречи в «Гараже»</p>
+    <div class="contacts">
+      <div><span>Телефон</span><a href="tel:+74996776741">+7 499 677-67-41</a></div>
+      <div><span>WhatsApp</span><a href="https://wa.me/79663434955">+7 966 343-49-55</a></div>
+      <div><span>Адрес</span><a href="https://yandex.ru/maps/org/garazh/86419475480/">Ленинский пр-т, 83 к2</a></div>
+    </div>
+    <p class="seo">Барбершоп «Гараж» на Ленинском проспекте, у метро Вавиловская, Ломоносовский район Москвы. Мужская стрижка, фейд, стрижка ножницами, стрижка и моделирование бороды, опасное бритьё, камуфляж седины, детская стрижка мальчику и комплекс «Отец и сын».</p>
+    <p class="legal">ИП Абдимуслимов Жусуп · Политика конфиденциальности</p>
+  </div>
+</footer>
+
+<nav class="bar" id="bar" aria-label="Быстрые действия">
+  <div class="bar-in">
+    <a class="book" id="book" href="https://n15886.yclients.com/company/34486/personal/menu?o=">
+      <span class="sum"><b id="sum-p">2 000 ₽</b><span id="sum-t">около 60 минут</span></span>
+      <span class="lbl">Записаться</span>
+    </a>
+    <a class="ic" href="tel:+74996776741" aria-label="Позвонить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+    <a class="ic" href="https://wa.me/79663434955" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.3 3 6.4 6.4 6.4l1.1-1.4-2-1-1 .9c-1-.4-2.2-1.6-2.6-2.6l.9-1-1-2z"/></svg></a>
+  </div>
+</nav>
+
+<script>
+const YC = "https://n15886.yclients.com/company/34486/personal/menu?o=";
+const MASTERS = [
+  {id:835553,  name:"Али",   tier:"top", role:"ТОП-барбер", exp:"12+ лет", rev:213, img:"img/m-ali.jpg",    txt:"Естественные текстурные стрижки, борода и опасное бритьё."},
+  {id:4249041, name:"Жусуп", tier:"top", role:"ТОП-барбер, основатель", exp:"10+ лет", rev:51, img:"img/m-zhusup.jpg", txt:"Машинку взял в руки в 12 лет. Подбирает форму под тип волос."},
+  {id:4406541, name:"Джони", tier:"std", role:"Барбер", exp:"6+ лет", rev:47, img:"img/m-dzhoni.jpg", txt:"Безупречное моделирование бороды. Классика и современные стрижки."},
+  {id:5294010, name:"Андрей",tier:"std", role:"Барбер", exp:"", rev:41, img:"img/m-andrey.jpg", txt:"Современные формы и удлинённые стрижки."},
+  {id:3777899, name:"Эмин",  tier:"std", role:"Барбер", exp:"5+ лет", rev:38, img:"img/m-emin.jpg", txt:"Стрижки любой сложности, фейды и hair tattoo."},
+  {id:5143719, name:"Мэри",  tier:"std", role:"Барбер", exp:"6+ лет", rev:4, img:"img/m-meri.jpg", txt:"Короткие стрижки, аккуратные переходы, уход."},
+  {id:5008362, name:"Мурад", tier:"std", role:"Барбер", exp:"", rev:0, img:"img/m-murad.jpg", txt:"Классические и современные мужские стрижки."}
+];
+/* цены: [барбер, ТОП]; время в минутах — примерное */
+const HAIR = [
+  {k:"none",  t:"Без стрижки", p:[0,0], m:0},
+  {k:"men",   t:"Мужская стрижка", d:"Мытьё головы до и после", p:[2000,2990], m:60, pv:"hair"},
+  {k:"sc",    t:"Стрижка ножницами", d:"Удлинённые стрижки", p:[2500,3500], m:75, pv:"hair"},
+  {k:"one",   t:"Под одну насадку", d:"Машинкой", p:[1200,1500], m:30, pv:"hair"},
+  {k:"edge",  t:"Окантовка", d:"Освежить контуры", p:[1000,1490], m:30, pv:"hair"},
+  {k:"kid",   t:"Детская стрижка", d:"От 3 до 12 лет", p:[1600,2090], m:45, pv:"kid"}
+];
+const BEARD = [
+  {k:"none", t:"Без бороды", p:[0,0], m:0},
+  {k:"model",t:"Моделирование бороды", d:"Опасная бритва, горячее полотенце", p:[1500,2190], m:45, pv:"beard"},
+  {k:"sol",  t:"Премиум Solomon's", d:"Моделирование с премиальной косметикой", p:[2500,3100], m:60, pv:"beard"},
+  {k:"trim", t:"Стрижка бороды и усов", d:"Машинкой, без бритвы", p:[1200,1500], m:30, pv:"beard"},
+  {k:"shave",t:"Опасное бритьё", d:"Головы или бороды", p:[1600,2190], m:45, pv:"shave"}
+];
+const EXTRA = [
+  {k:"camoH",t:"Камуфляж седины, голова", p:[1600,2390], m:30, pv:"extra"},
+  {k:"camoB",t:"Камуфляж седины, борода", p:[1400,2090], m:25, pv:"extra"},
+  {k:"face", t:"Уход за лицом London Grooming", p:[2000,2990], m:40, pv:"extra"},
+  {k:"peel", t:"Пилинг-скраб и массаж головы", p:[1000,1490], m:20, pv:"extra"},
+  {k:"style",t:"Укладка", p:[800,1190], m:15, pv:"extra"}
+];
+const CAPS = {master:"Мастера «Гаража» за работой", hair:"Стрижка: чистые переходы и форма", beard:"Борода: бритва и горячее полотенце", shave:"Опасное бритьё", kid:"Детская стрижка", extra:"Уход и мытьё головы"};
+const st = {tier:"std", master:null, hair:"men", beard:"none", extra:new Set()};
+const fmt = n => n.toLocaleString("ru-RU").replace(/ /g," ") + " ₽";
+const $ = s => document.querySelector(s);
+const ti = () => st.tier === "top" ? 1 : 0;
+
+function optHTML(o, chk){
+  const pr = o.p[ti()] ? (chk ? "+ " : "") + fmt(o.p[ti()]) : "";
+  return `<li><button type="button" class="opt${chk?" chk":""}" data-k="${o.k}" aria-pressed="false"><span class="t"><span class="dot"></span><span>${o.t}${o.d?`<em>${o.d}</em>`:""}</span></span><span class="p">${pr}</span></button></li>`;
+}
+function renderOpts(){
+  $("#o-hair").innerHTML = HAIR.map(o=>optHTML(o)).join("");
+  $("#o-beard").innerHTML = BEARD.map(o=>optHTML(o)).join("");
+  $("#o-extra").innerHTML = EXTRA.map(o=>optHTML(o,true)).join("");
+  sync();
+}
+function renderMasters(){
+  const any = (tier,label,sub) => `<button type="button" class="mp" data-any="${tier}" aria-pressed="false"><span class="any">${label}</span>${sub}</button>`;
+  $("#mpick").innerHTML = any("std","Любой","Свободный<small>барбер</small>") + any("top","ТОП","Любой<small>ТОП-барбер</small>") +
+    MASTERS.map(m=>`<button type="button" class="mp" data-id="${m.id}" aria-pressed="false"><span class="ph"><img src="${m.img}" alt=""></span>${m.name}<small>${m.tier==="top"?"ТОП":"барбер"}</small></button>`).join("");
+  $("#team-list").innerHTML = MASTERS.map((m,i)=>`
+    <article class="m${i>2?" small":""}">
+      <div class="ph"><img src="${m.img}" alt="Барбер ${m.name}" loading="lazy"></div>
+      <div class="body">
+        <h3>${m.name}<small>${m.exp}</small></h3>
+        <p class="role">${m.role}</p>
+        <p>${m.txt}</p>
+        <div class="row"><span>${m.rev?`5,0 · ${m.rev} отзывов`:"5,0"}</span><a href="${YC}m${m.id}">Записаться</a></div>
+      </div>
+    </article>`).join("");
+}
+let lastPv = "master";
+function setPreview(k){
+  if(k===lastPv) return; lastPv=k;
+  document.querySelectorAll(".preview img").forEach(im=>im.classList.toggle("on", im.dataset.k===k));
+  $("#pv-cap").textContent = CAPS[k];
+}
+function total(){
+  const t=ti(); const h=HAIR.find(x=>x.k===st.hair), b=BEARD.find(x=>x.k===st.beard);
+  let p=h.p[t]+b.p[t], m=h.m+b.m, save=0;
+  if(st.hair==="men" && st.beard==="model"){ const c=[3500,4990][t]; save=p-c; p=c; }
+  st.extra.forEach(k=>{const e=EXTRA.find(x=>x.k===k); p+=e.p[t]; m+=e.m;});
+  return {p,m,save};
+}
+function sync(){
+  const tierEl=$("#tier"); tierEl.dataset.v=st.tier;
+  tierEl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.tier===st.tier));
+  document.querySelectorAll(".mp").forEach(b=>{
+    const on = b.dataset.id ? +b.dataset.id===st.master : (!st.master && b.dataset.any===st.tier);
+    b.setAttribute("aria-pressed", on);
+  });
+  const t=ti();
+  [["#o-hair",HAIR,"hair"],["#o-beard",BEARD,"beard"]].forEach(([sel,arr,key])=>{
+    document.querySelectorAll(sel+" .opt").forEach(b=>{
+      b.setAttribute("aria-pressed", b.dataset.k===st[key]);
+      const o=arr.find(x=>x.k===b.dataset.k); b.querySelector(".p").textContent = o.p[t]?fmt(o.p[t]):"";
+    });
+  });
+  document.querySelectorAll("#o-extra .opt").forEach(b=>{
+    b.setAttribute("aria-pressed", st.extra.has(b.dataset.k));
+    const o=EXTRA.find(x=>x.k===b.dataset.k); b.querySelector(".p").textContent="+ "+fmt(o.p[t]);
+  });
+  const {p,m,save}=total();
+  const pe=$("#sum-p"), te=$("#sum-t");
+  const newP = p?fmt(p):"Выберите услугу";
+  if(pe.textContent!==newP){ pe.textContent=newP; pe.classList.remove("bump"); void pe.offsetWidth; pe.classList.add("bump"); }
+  te.textContent = m ? "около " + (m>=60 ? (Math.floor(m/60)+" ч"+(m%60?" "+(m%60)+" мин":"")) : m+" минут") : "";
+  $("#combo").textContent = save>0 ? `Комплексом «стрижка + борода» выгоднее на ${fmt(save)}` : (st.hair==="men"&&st.beard==="model"?"Цена комплекса «стрижка + моделирование бороды»":"");
+  $("#book").href = YC + (st.master ? "m"+st.master : "");
+}
+document.addEventListener("click", e=>{
+  const tb=e.target.closest("#tier button"); if(tb){ st.tier=tb.dataset.tier; st.master=null; sync(); setPreview("master"); return; }
+  const mp=e.target.closest(".mp");
+  if(mp){ if(mp.dataset.id){ const m=MASTERS.find(x=>x.id===+mp.dataset.id); st.master=m.id; st.tier=m.tier; } else { st.master=null; st.tier=mp.dataset.any; } sync(); setPreview("master"); return; }
+  const op=e.target.closest(".opt");
+  if(op){
+    const list=op.closest("ul").id, k=op.dataset.k;
+    if(list==="o-hair"){ st.hair=k; const o=HAIR.find(x=>x.k===k); setPreview(o.pv||"master"); }
+    if(list==="o-beard"){ st.beard=k; const o=BEARD.find(x=>x.k===k); setPreview(o.pv||"master"); }
+    if(list==="o-extra"){ st.extra.has(k)?st.extra.delete(k):st.extra.add(k); setPreview("extra"); }
+    sync(); return;
+  }
+  const nb=e.target.closest("#nom button");
+  if(nb){ document.querySelectorAll("#nom button").forEach(b=>b.setAttribute("aria-pressed", b===nb));
+    const v=$("#card-val"); v.style.opacity=0;
+    setTimeout(()=>{ v.innerHTML=`<small>Подарочный сертификат</small>${nb.dataset.v==="свою сумму"?"от 3 000 ₽":nb.dataset.v+" ₽"}`; v.style.opacity=1; },200);
+  }
+});
+renderMasters(); renderOpts();
+
+/* панель снизу показывает сумму, когда открыт конфигуратор */
+const bar=$("#bar");
+new IntersectionObserver(es=>es.forEach(en=>bar.classList.toggle("cfg-on", en.isIntersecting)),{rootMargin:"-30% 0px -30% 0px"}).observe($("#cfg"));
+
+/* точки галереи */
+const reel=$("#reel"), dots=$("#dots"), figs=[...reel.children];
+dots.innerHTML=figs.map((_,i)=>`<i${i?"":" class=on"}></i>`).join("");
+reel.addEventListener("scroll",()=>{
+  const c=reel.scrollLeft+reel.clientWidth/2; let best=0,bd=1e9;
+  figs.forEach((f,i)=>{const d=Math.abs(f.offsetLeft+f.offsetWidth/2-c); if(d<bd){bd=d;best=i;}});
+  [...dots.children].forEach((d,i)=>d.classList.toggle("on",i===best));
+},{passive:true});
+
+/* на десктопе показываем четвёртую цифру */
+if(matchMedia("(min-width:900px)").matches) document.querySelector(".desk-only").hidden=false;
+</script>
+</body>
+</html>
